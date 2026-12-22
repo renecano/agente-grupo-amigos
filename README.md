@@ -8,6 +8,8 @@ El experimento es un agente que pertenece a varias personas a la vez, en lugar d
 
 ## Probar la demo
 
+Está en línea en **https://agente-grupo-amigos.vercel.app**. Para correrla en tu computadora:
+
 ```bash
 npm install
 npm run dev
