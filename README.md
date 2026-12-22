@@ -1,76 +1,76 @@
-# Compa, el agente de tu grupo de amigos
+# Compa, your friend group's agent
 
-Un bot de Telegram que vive en el chat de un grupo y tiene una memoria que es de todos. Lleva la cuenta de quién debe qué, encuentra la fecha en que todos pueden, organiza planes y recuerda lo que se acordó.
+A Telegram bot that lives in a group chat and has a memory that belongs to everyone. It keeps track of who owes what, finds the date that works for everybody, organizes plans and remembers what was agreed.
 
-El experimento es un agente que pertenece a varias personas a la vez, en lugar de a una sola.
+The experiment is an agent that belongs to several people at once instead of just one.
 
-![La demo: un chat simulado y, al lado, lo que Compa recuerda](docs/demo.png)
+![The demo: a simulated chat and, next to it, what Compa remembers](docs/demo.png)
 
-**Estado:** la demo está en línea. El bot de Telegram está programado y probado con simulaciones, pero no se ha conectado a Telegram ni a Claude reales.
+**Status:** the demo is live. The Telegram bot is written and tested with simulations, but it has not been connected to the real Telegram or Claude. The interface and the bot speak Spanish.
 
-## Probar la demo
+## Try the demo
 
-Está en línea en **https://agente-grupo-amigos.vercel.app**. Para correrla en tu computadora:
+It is live at **https://agente-grupo-amigos.vercel.app**. To run it on your computer:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre http://localhost:3000. No necesita llaves ni cuentas. La demo es un **chat simulado**: las personas son inventadas y contesta un intérprete de reglas, sin modelo de IA. Las cuentas, las fechas y los permisos son el mismo código que usa el bot.
+Open http://localhost:3000. It needs no keys or accounts. The demo is a **simulated chat**: the people are made up and the replies come from a rule-based interpreter, with no AI model. The accounts, dates and permissions are the same code the bot uses.
 
-## Qué cambia cuando el agente tiene varios dueños
+## What changes when the agent has several owners
 
-El modelo propone cambios y el código decide si valen (`src/nucleo/herramientas.ts`). Cada cambio tiene un responsable, que siempre es quien escribió el mensaje. Si el modelo quiere anotar algo que dijo otra persona, tiene que citar ese mensaje.
+The model proposes changes and the code decides whether they are valid (`src/nucleo/herramientas.ts`). Every change has a responsible person, who is always whoever wrote the message. If the model wants to record something another person said, it has to cite that message.
 
-| Acción | Quién puede |
+| Action | Who can do it |
 | --- | --- |
-| Decir qué días puedo, aceptar un acuerdo | Solo yo |
-| Decir que ya pagué | Yo, pero la deuda baja cuando confirma quien recibe |
-| Registrar un gasto o crear un plan | Cualquiera |
-| Anular un gasto | Quien lo registró o quien lo pagó |
-| Ver la memoria | Cualquiera del grupo |
-| Borrar toda la memoria | Un administrador del grupo |
+| Say which days I'm free, accept an agreement | Only me |
+| Say that I already paid | Me, but the debt only goes down when the recipient confirms |
+| Record an expense or create a plan | Anyone |
+| Void an expense | Whoever recorded it or whoever paid it |
+| See the memory | Anyone in the group |
+| Erase the whole memory | A group administrator |
 
-## Cómo funciona
+## How it works
 
 ```
-Telegram → /api/telegram → guarda el mensaje → ¿le hablan a Compa?
-                                                  └ sí → Claude ⇄ herramientas → respuesta
+Telegram → /api/telegram → stores the message → is it addressed to Compa?
+                                                  └ yes → Claude ⇄ tools → reply
 ```
 
-- **`src/nucleo`**: dinero en centavos, fechas, permisos e intérprete de reglas. Sin red, así que también corre en el navegador.
-- **`src/servidor`**: Telegram, Claude y la memoria en Redis. Las escrituras son atómicas, para que dos mensajes simultáneos no se pisen.
-- **`src/app`** y **`src/componentes`**: la demo y las rutas del bot.
+- **`src/nucleo`**: money in cents, dates, permissions and the rule-based interpreter. No network access, so it also runs in the browser.
+- **`src/servidor`**: Telegram, Claude and the memory in Redis. Writes are atomic, so two simultaneous messages don't overwrite each other.
+- **`src/app`** and **`src/componentes`**: the demo and the bot's routes.
 
-Compa guarda los mensajes del grupo, pero solo contesta (y solo gasta en Claude) cuando lo mencionan, responden a un mensaje suyo o usan un comando. Sin `ANTHROPIC_API_KEY`, o al llegar al límite diario, contesta con el intérprete de reglas.
+Compa stores the group's messages, but it only replies (and only spends on Claude) when someone mentions it, replies to one of its messages or uses a command. Without `ANTHROPIC_API_KEY`, or once the daily limit is reached, it replies with the rule-based interpreter.
 
-## Ponerlo en Telegram
+## Put it on Telegram
 
-1. **Crea el bot.** En [@BotFather](https://t.me/BotFather), usa `/newbot`. Luego usa `/setprivacy` y elige **Disable**; si no, el bot solo ve los mensajes dirigidos a él.
-2. **Despliega.** Importa este repositorio en [Vercel](https://vercel.com/new). La demo funciona sin configurar nada más.
-3. **Agrega la memoria.** En el proyecto de Vercel, abre Storage y conecta una base Redis de Upstash. Las variables se agregan solas. Las claves empiezan con `compa:`, así que puede compartir base con otro proyecto.
-4. **Agrega el token** del bot en Vercel como `TELEGRAM_BOT_TOKEN` y vuelve a desplegar. `ANTHROPIC_API_KEY` y el resto de `.env.example` son opcionales.
-5. **Conecta el webhook.** Abre `https://tu-app.vercel.app/api/conectar`. Dice si todo quedó listo o qué falta.
-6. **Agrégalo al grupo** y escribe `/ayuda`.
+1. **Create the bot.** In [@BotFather](https://t.me/BotFather), use `/newbot`. Then use `/setprivacy` and choose **Disable**; otherwise the bot only sees messages addressed to it.
+2. **Deploy.** Import this repository into [Vercel](https://vercel.com/new). The demo works with no further setup.
+3. **Add the memory.** In the Vercel project, open Storage and connect an Upstash Redis database. The variables are added automatically. Keys start with `compa:`, so it can share a database with another project.
+4. **Add the bot token** in Vercel as `TELEGRAM_BOT_TOKEN` and redeploy. `ANTHROPIC_API_KEY` and the rest of `.env.example` are optional.
+5. **Connect the webhook.** Open `https://your-app.vercel.app/api/conectar`. It tells you whether everything is ready or what is missing.
+6. **Add it to the group** and type `/ayuda` (help).
 
-Cualquiera puede agregar un bot de Telegram a su grupo. Para que solo funcione en los tuyos, pon sus ids en `CHATS_PERMITIDOS`. `MAX_TURNOS_GRUPO` y `MAX_TURNOS_TOTAL` limitan cuántas veces al día se llama a Claude.
+Anyone can add a Telegram bot to their group. To make it work only in yours, put their ids in `CHATS_PERMITIDOS`. `MAX_TURNOS_GRUPO` and `MAX_TURNOS_TOTAL` limit how many times a day Claude is called.
 
-El modelo por omisión es `claude-opus-5-6`, que requiere retención de datos de 30 días en Anthropic. Se cambia con `ANTHROPIC_MODEL`.
+The default model is `claude-opus-5-6`, which requires 30-day data retention at Anthropic. Change it with `ANTHROPIC_MODEL`.
 
-## Pruebas
+## Tests
 
 ```bash
 npm test
 npm run typecheck
 ```
 
-Cubren el reparto sin perder centavos, la liquidación de deudas con datos al azar, los permisos, envíos repetidos de Telegram, el ciclo de herramientas con un Claude simulado y la historia completa de la demo.
+They cover splitting expenses without losing cents, settling debts with random data, permissions, repeated deliveries from Telegram, the tool loop with a simulated Claude and the demo's full story.
 
-## Límites conocidos
+## Known limits
 
-- Solo maneja pesos mexicanos.
-- Recuerda los últimos 2,000 mensajes del grupo; las cuentas, planes y acuerdos no caducan.
-- Si alguien edita o borra un mensaje en Telegram, Compa conserva el original.
-- El recordatorio de un plan llega un día antes, alrededor de las 10 de la mañana (hora del centro de México).
-- Sacar al bot del grupo no borra su memoria. Usa antes `/borrar_memoria`.
+- It only handles Mexican pesos.
+- It remembers the group's last 2,000 messages; accounts, plans and agreements do not expire.
+- If someone edits or deletes a message in Telegram, Compa keeps the original.
+- The reminder for a plan arrives one day before, around 10 in the morning (central Mexico time).
+- Removing the bot from the group does not erase its memory. Use `/borrar_memoria` first.
