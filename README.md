@@ -6,6 +6,8 @@ El experimento es un agente que pertenece a varias personas a la vez, en lugar d
 
 ![La demo: un chat simulado y, al lado, lo que Compa recuerda](docs/demo.png)
 
+**Estado:** la demo está en línea. El bot de Telegram está programado y probado con simulaciones, pero no se ha conectado a Telegram ni a Claude reales.
+
 ## Probar la demo
 
 Está en línea en **https://agente-grupo-amigos.vercel.app**. Para correrla en tu computadora:

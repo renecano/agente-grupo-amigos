@@ -55,7 +55,7 @@ export function Demo() {
   return (
     <section className="demo" aria-label="Demostración con un chat simulado">
       <p className="aviso">
-        <strong>Chat simulado.</strong> Estas personas son inventadas y aquí contesta un intérprete de reglas, sin modelo de IA. En Telegram, el bot contesta con Claude si le das una llave. Las cuentas y los permisos son el mismo código.
+        <strong>Chat simulado.</strong> Estas personas son inventadas y aquí contesta un intérprete de reglas, sin modelo de IA. El bot de Telegram está programado, pero no conectado; usa este mismo código para las cuentas y los permisos.
       </p>
       <div className="mesa">
         <div className="chat">

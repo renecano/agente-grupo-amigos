@@ -7,7 +7,7 @@ export default function Pagina() {
         <p className="marca">Compa</p>
         <h1>Un agente que es de todo el grupo, no de una sola persona.</h1>
         <p className="bajada">
-          Vive en su chat de Telegram. Lleva las cuentas, encuentra el día en que todos pueden y recuerda lo que acordaron.
+          Pensado para vivir en su chat de Telegram. Lleva las cuentas, encuentra el día en que todos pueden y recuerda lo que acordaron.
         </p>
       </header>
       <Demo />
