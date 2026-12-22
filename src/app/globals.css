@@ -1,0 +1,95 @@
+:root {
+  --fondo: light-dark(#e9eef6, #12161f);
+  --hoja: light-dark(#ffffff, #1c222e);
+  --tinta: light-dark(#18233a, #e8ecf4);
+  --suave: light-dark(#55617a, #a3aec2);
+  --linea: light-dark(#d2dae7, #333c4c);
+  --compa: light-dark(#ffd84d, #f2c531);
+  --sobre-compa: #18233a;
+  --ana: light-dark(#c2331f, #ff9583);
+  --beto: light-dark(#1d5fc4, #8dbaff);
+  --caro: light-dark(#0b7657, #63d3ae);
+  --dani: light-dark(#8038a8, #d6a1f3);
+  color-scheme: light dark;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--fondo); color: var(--tinta); font: 1rem/1.5 "Bricolage Grotesque Variable", system-ui, sans-serif; }
+main { max-width: 74rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 4rem; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+ul, ol { list-style: none; padding: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--beto); outline-offset: 2px; }
+
+[data-de="ana"] { --quien: var(--ana); }
+[data-de="beto"] { --quien: var(--beto); }
+[data-de="caro"] { --quien: var(--caro); }
+[data-de="dani"] { --quien: var(--dani); }
+
+.entrada { margin-bottom: 2rem; }
+.marca { display: inline-block; background: var(--compa); color: var(--sobre-compa); font-weight: 700; padding: .3rem .85rem; border-radius: 1rem 1rem 1rem .2rem; margin-bottom: 1.1rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 750; letter-spacing: -.025em; max-width: 20ch; }
+.bajada { margin-top: .9rem; max-width: 56ch; font-size: 1.12rem; color: var(--suave); }
+
+.aviso { margin-bottom: 1rem; max-width: 80ch; color: var(--suave); font-size: .94rem; }
+.aviso strong { color: var(--tinta); }
+.mesa { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.chat, .memoria { background: var(--hoja); border-radius: 1.1rem; }
+.chat { display: flex; flex-direction: column; height: min(44rem, 88vh); overflow: hidden; }
+.chat-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--linea); }
+.chat-cabeza h2 { font-size: 1.1rem; }
+.chat-cabeza p { font-size: .88rem; color: var(--suave); }
+.controles { display: flex; gap: .5rem; flex-wrap: wrap; }
+button { cursor: pointer; min-height: 2.75rem; padding: .4rem 1rem; border-radius: .7rem; border: 1px solid var(--linea); background: transparent; font-weight: 600; }
+button:hover { border-color: var(--suave); }
+button.principal { background: var(--compa); border-color: var(--compa); color: var(--sobre-compa); }
+button.principal:hover { filter: brightness(.95); }
+
+.mensajes { flex: 1; min-height: 0; overflow-y: auto; padding: 1.2rem; display: flex; flex-direction: column; gap: .7rem; }
+.vacio { margin: auto; max-width: 34ch; text-align: center; color: var(--suave); }
+.mensaje { max-width: min(85%, 34rem); align-self: flex-start; padding: .55rem .9rem .65rem; border-radius: 1rem 1rem 1rem .25rem; background: var(--fondo); }
+.mensaje p { white-space: pre-line; overflow-wrap: anywhere; }
+.autor { font-size: .84rem; font-weight: 700; color: var(--quien); }
+.mensaje[data-de="compa"] { align-self: flex-end; background: var(--compa); color: var(--sobre-compa); border-radius: 1rem 1rem .25rem 1rem; }
+.mensaje[data-de="compa"] .autor { color: inherit; }
+
+.escribir { border-top: 1px solid var(--linea); padding: .9rem 1.2rem 1.1rem; }
+fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1rem; margin-bottom: .55rem; font-size: .92rem; }
+legend { float: left; margin-right: 1rem; padding: 0; color: var(--suave); }
+fieldset label { display: inline-flex; align-items: center; gap: .35rem; min-height: 2rem; font-weight: 650; color: var(--quien); cursor: pointer; }
+input[type="radio"] { accent-color: var(--quien); width: 1.05rem; height: 1.05rem; }
+.renglon { display: flex; gap: .5rem; }
+.renglon input { flex: 1; min-width: 0; min-height: 2.75rem; padding: .4rem .9rem; border-radius: .7rem; border: 1px solid var(--linea); background: var(--fondo); }
+.renglon input::placeholder { color: var(--suave); opacity: 1; }
+
+.memoria { padding: 1.2rem 1.3rem 1.4rem; }
+.memoria h2 { font-size: 1.1rem; }
+.memoria section { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--linea); }
+.memoria h3 { font-size: .95rem; margin-bottom: .5rem; }
+.nada { color: var(--suave); }
+.saldos li { display: grid; grid-template-columns: 3.2rem minmax(3rem, 1fr) 8.6rem; align-items: center; gap: .6rem; min-height: 1.9rem; }
+.saldos li > span:first-child { font-weight: 700; color: var(--quien); }
+.barra { position: relative; height: .7rem; background: linear-gradient(var(--suave), var(--suave)) 50% 0 / 1px 100% no-repeat; }
+.barra i { position: absolute; top: 0; bottom: 0; background: var(--quien); transition: width .35s ease-out; }
+.barra .recibe { left: 50%; border-radius: 0 .35rem .35rem 0; }
+.barra .debe { right: 50%; border-radius: .35rem 0 0 .35rem; opacity: .55; }
+.monto { text-align: right; font-variant-numeric: tabular-nums; font-size: .92rem; }
+.notas { margin-top: .5rem; display: grid; gap: .35rem; }
+.notas small { display: block; color: var(--suave); font-size: .86rem; }
+.pendiente { margin-top: .6rem; padding: .5rem .75rem; border-radius: .6rem; background: var(--fondo); }
+.tema { font-weight: 650; }
+.tema::first-letter { text-transform: uppercase; }
+.fechas li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem .6rem; margin: 0 -.6rem; border-radius: .5rem; }
+.fechas li > span:last-child { white-space: nowrap; }
+.fechas .gana { background: var(--compa); color: var(--sobre-compa); font-weight: 700; }
+
+.reglas { margin-top: 3.5rem; }
+.reglas h2 { font-size: 1.6rem; letter-spacing: -.015em; }
+.reglas dl { margin-top: 1.2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.25rem; }
+.reglas dt { font-weight: 700; margin-bottom: .25rem; }
+.reglas dd { margin: 0; color: var(--suave); }
+
+@media (max-width: 56rem) {
+  .mesa, .reglas dl { grid-template-columns: minmax(0, 1fr); }
+  .chat { height: 36rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
