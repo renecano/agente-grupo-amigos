@@ -45,16 +45,11 @@ Compa guarda los mensajes del grupo, pero solo contesta (y solo gasta en Claude)
 
 ## Ponerlo en Telegram
 
-1. **Crea el bot.** En [@BotFather](https://t.me/BotFather), usa `/newbot` y guarda el token. Luego usa `/setprivacy` y elige **Disable**; si no, el bot solo ve los mensajes dirigidos a él.
+1. **Crea el bot.** En [@BotFather](https://t.me/BotFather), usa `/newbot`. Luego usa `/setprivacy` y elige **Disable**; si no, el bot solo ve los mensajes dirigidos a él.
 2. **Despliega.** Importa este repositorio en [Vercel](https://vercel.com/new). La demo funciona sin configurar nada más.
-3. **Agrega la memoria.** En el proyecto de Vercel, abre Storage y conecta una base Redis de Upstash. Las variables se agregan solas.
-4. **Agrega las variables** de `.env.example` en Vercel: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` y `CRON_SECRET`. `ANTHROPIC_API_KEY` es opcional. Vuelve a desplegar.
-5. **Conecta el webhook.** Copia el token y el secreto a `.env.local` y corre:
-
-   ```bash
-   npm run webhook -- https://tu-app.vercel.app
-   ```
-
+3. **Agrega la memoria.** En el proyecto de Vercel, abre Storage y conecta una base Redis de Upstash. Las variables se agregan solas. Las claves empiezan con `compa:`, así que puede compartir base con otro proyecto.
+4. **Agrega el token** del bot en Vercel como `TELEGRAM_BOT_TOKEN` y vuelve a desplegar. `ANTHROPIC_API_KEY` y el resto de `.env.example` son opcionales.
+5. **Conecta el webhook.** Abre `https://tu-app.vercel.app/api/conectar`. Dice si todo quedó listo o qué falta.
 6. **Agrégalo al grupo** y escribe `/ayuda`.
 
 Cualquiera puede agregar un bot de Telegram a su grupo. Para que solo funcione en los tuyos, pon sus ids en `CHATS_PERMITIDOS`. `MAX_TURNOS_GRUPO` y `MAX_TURNOS_TOTAL` limitan cuántas veces al día se llama a Claude.

@@ -8,7 +8,6 @@ const numero = (nombre: string, omision: number) => {
 export const config = () => ({
   tokenBot: limpio("TELEGRAM_BOT_TOKEN"),
   usuarioBot: limpio("TELEGRAM_BOT_USERNAME")?.replace(/^@/, ""),
-  secretoWebhook: limpio("TELEGRAM_WEBHOOK_SECRET"),
   secretoCron: limpio("CRON_SECRET"),
   redisUrl: limpio("UPSTASH_REDIS_REST_URL") ?? limpio("KV_REST_API_URL"),
   redisToken: limpio("UPSTASH_REDIS_REST_TOKEN") ?? limpio("KV_REST_API_TOKEN"),
@@ -17,5 +16,6 @@ export const config = () => ({
   chatsPermitidos: limpio("CHATS_PERMITIDOS")?.split(",").map((x) => x.trim()).filter(Boolean),
   maxTurnosGrupo: numero("MAX_TURNOS_GRUPO", 50),
   maxTurnosTotal: numero("MAX_TURNOS_TOTAL", 200),
+  dominio: limpio("VERCEL_PROJECT_PRODUCTION_URL"),
   zona: limpio("ZONA_HORARIA") ?? "America/Mexico_City",
 });

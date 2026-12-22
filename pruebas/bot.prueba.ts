@@ -1,7 +1,9 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AlmacenMemoria } from "@/servidor/almacen";
 import type { ClienteClaude } from "@/servidor/agente";
 import { atender, type Dependencias } from "@/servidor/atender";
+import { GET as conectar } from "@/app/api/conectar/route";
+import { secretoWebhook } from "@/servidor/secreto";
 import { enviarRecordatorios } from "@/servidor/recordatorios";
 import { clienteTelegram, paraElBot, type Update } from "@/servidor/telegram";
 
@@ -88,6 +90,31 @@ describe("bot de Telegram", () => {
     expect(cuerpos.map((c) => c.text.length)).toEqual([4000, 4000, 1000]);
     const mal = clienteTelegram("T", (async () => Response.json({ ok: false, error_code: 403, description: "kicked" })) as typeof fetch);
     await expect(mal.enviar(1, "x")).rejects.toThrow(/403 kicked/);
+  });
+});
+
+describe("conexión con Telegram", () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it("registra el webhook en el dominio propio, con el secreto derivado, sin mostrar el token", async () => {
+    vi.stubEnv("TELEGRAM_BOT_TOKEN", "123:abc");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "compa.example");
+    const llamadas: [string, Record<string, unknown>][] = [];
+    vi.stubGlobal("fetch", async (url: string, o: RequestInit) => {
+      llamadas.push([url.split("/").at(-1)!, JSON.parse(o.body as string)]);
+      return Response.json({ ok: true, result: { username: "compa_bot", can_read_all_group_messages: false } });
+    });
+    const r = await (await conectar()).json();
+    expect(r).toMatchObject({ conectado: true, bot: "@compa_bot" });
+    expect(r.falta.join()).toMatch(/setprivacy/);
+    expect(JSON.stringify(r)).not.toContain("abc");
+    expect(llamadas.find(([m]) => m === "setWebhook")![1]).toMatchObject({ url: "https://compa.example/api/telegram", secret_token: secretoWebhook("123:abc") });
+  });
+  it("dice qué falta cuando no hay token", async () => {
+    vi.stubEnv("TELEGRAM_BOT_TOKEN", "");
+    const r = await conectar();
+    expect(r.status).toBe(503);
+    expect((await r.json()).falta.join()).toMatch(/TELEGRAM_BOT_TOKEN/);
   });
 });
 

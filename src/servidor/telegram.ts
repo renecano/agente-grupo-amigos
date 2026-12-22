@@ -26,13 +26,27 @@ export interface Telegram {
   esAdmin(chatId: number, usuarioId: number): Promise<boolean>;
 }
 
+const COMANDOS = [
+  { command: "cuentas", description: "Quién le debe a quién" },
+  { command: "planes", description: "Planes guardados" },
+  { command: "acuerdos", description: "Lo que se acordó" },
+  { command: "ayuda", description: "Ejemplos de lo que entiendo" },
+  { command: "borrar_memoria", description: "Borrar todo (administradores)" },
+];
+
+export interface Identidad { usuario: string; leeTodo: boolean }
+export interface Configurador {
+  yo(): Promise<Identidad>;
+  conectar(url: string, secreto: string): Promise<void>;
+}
+
 export class ErrorTelegram extends Error {
   constructor(metodo: string, public codigo: number, descripcion: string) {
     super(`Telegram ${metodo}: ${codigo} ${descripcion}`);
   }
 }
 
-export function clienteTelegram(token: string, pedir: typeof fetch = fetch): Telegram {
+export function clienteTelegram(token: string, pedir: typeof fetch = fetch): Telegram & Configurador {
   async function llamar(metodo: string, cuerpo: object): Promise<unknown> {
     const r = await pedir(`https://api.telegram.org/bot${token}/${metodo}`, {
       method: "POST",
@@ -45,6 +59,14 @@ export function clienteTelegram(token: string, pedir: typeof fetch = fetch): Tel
     return datos.result;
   }
   return {
+    async yo() {
+      const u = (await llamar("getMe", {})) as { username: string; can_read_all_group_messages?: boolean };
+      return { usuario: u.username, leeTodo: u.can_read_all_group_messages === true };
+    },
+    async conectar(url, secret_token) {
+      await llamar("setWebhook", { url, secret_token, allowed_updates: ["message"] });
+      await llamar("setMyCommands", { commands: COMANDOS });
+    },
     async enviar(chat_id, texto, respondeA) {
       // Sin parse_mode: lo que escribe la gente o el modelo nunca se interpreta como formato.
       for (let i = 0; i === 0 || i < texto.length; i += 4000) {
